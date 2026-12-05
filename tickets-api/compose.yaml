@@ -1,0 +1,34 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: tickets-mysql
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_DATABASE: tickets
+      MYSQL_ROOT_PASSWORD: root123
+  mongo:
+    image: mongo:8.0
+    container_name: tickets-mongo
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: root123
+  redis:
+    image: redis:8.2
+    container_name: tickets-redis
+    ports:
+      - '6379:6379'
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: tickets-kafka
+    ports:
+      - '9092:9092'
+  lgtm:
+    image: grafana/otel-lgtm:0.42.0
+    container_name: tickets-otel
+    ports:
+      - '3000:3000'
+      - '4317:4317'
+      - '4318:4318'
