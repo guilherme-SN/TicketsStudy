@@ -15,6 +15,7 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: root123
+      MONGO_INITDB_DATABASE: tickets
   redis:
     image: redis:8.2
     container_name: tickets-redis
